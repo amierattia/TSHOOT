@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCNA 200-301 - TSHOOT Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Same header, mobile menu, colors as before */
+    :root { --primary:#1e3a8a; --primary-light:#3b82f6; --secondary:#0ea5e9; --gray-100:#f1f5f9; --gray-700:#334155; --success:#10b981; }
+    body { font-family:'Inter',sans-serif; background:#f8fafc; color:#334155; line-height:1.7; }
+    /* Paste the same header & mobile menu CSS from above */
+    .course-hero { background:linear-gradient(135deg,var(--primary),var(--secondary)); color:white; padding:6rem 0; text-align:center; }
+    .course-details { max-width:1000px; margin:0 auto; padding:2rem 1.5rem; }
+    .course-grid { display:grid; grid-template-columns:2fr 1fr; gap:3rem; margin-top:3rem; }
+    .course-content { background:white; padding:2.5rem; border-radius:20px; box-shadow:0 10px 40px rgba(0,0,0,0.08); }
+    .enroll-box { background:white; padding:2rem; border-radius:20px; box-shadow:0 10px 40px rgba(0,0,0,0.08); position:sticky; top:100px; }
+    .price-big { font-size:3rem; font-weight:700; color:var(--primary); }
+    .btn-enroll-big { display:block; width:100%; padding:1.2rem; background:var(--primary); color:white; border:none; border-radius:12px; font-size:1.2rem; font-weight:600; cursor:pointer; margin-top:1rem; }
+    .btn-enroll-big:hover { background:var(--primary-light); }
+    .topics-list { list-style:none; padding:0; }
+    .topics-list li { padding:0.8rem 0; border-bottom:1px solid #eee; display:flex; align-items:center; gap:1rem; }
+    .topics-list i { color:var(--success); }
+    @media (max-width:768px) { .course-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Same Header & Mobile Menu as courses.html -->
+
+  <div class="course-hero">
+    <div class="container">
+      <h1>CCNA 200-301</h1>
+      <p>Cisco Certified Network Associate – Complete Certification Track</p>
+    </div>
+  </div>
+
+  <div class="course-details">
+    <div class="course-grid">
+      <div class="course-content">
+        <h2>Course Content</h2>
+        <ul class="topics-list">
+          <li>Network Fundamentals & OSI Model</li>
+          <li>IPv4 & IPv6 Addressing and Subnetting</li>
+          <li>Routing (Static, OSPF, EIGRP)</li>
+          <li>Switching & VLANs</li>
+          <li>Wireless LANs & Security</li>
+          <li>Network Security & ACLs</li>
+          <li>Automation & Programmability</li>
+          <li>Real Labs on Cisco Packet Tracer & GNS3</li>
+        </ul>
+        <p style="margin-top:2rem;"><strong>Duration:</strong> 120 Hours (6 Months)<br>
+           <strong>Format:</strong> Online Live + Onsite Labs<br>
+           <strong>Certificate:</strong> Official Cisco CCNA upon passing exam</p>
+      </div>
+
+      <div class="enroll-box">
+        <h3>Enroll Now</h3>
+        <div class="price-big">EGP 8,500</div>
+        <del style="color:#999;">EGP 12,000</del>
+        <p style="margin:1rem 0;">Save 29% – Limited Time Offer!</p>
+        <button class="btn-enroll-big" onclick="alert('Redirecting to payment...')">Enroll & Pay Now</button>
+        <hr style="margin:1.5rem 0;">
+        <h4>Payment Methods</h4>
+        <ul style="list-style:none; padding:0; font-size:0.95rem;">
+          <li>Vodafone Cash</li>
+          <li>Bank Transfer</li>
+          <li>Installments (ValU / Contact)</li>
+          <li>Cash at Branch</li>
+        </ul>
+        <p style="margin-top:1rem; font-size:0.9rem; color:#666;">
+          For inquiries: Call 01002317246<br>WhatsApp: wa.me/201002317246
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Same Footer -->
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSHOOT Networking Academy - Professional IT Training</title>
+  <meta name="description" content="Egypt's leading Cisco, Microsoft, Fortinet & Cybersecurity training center. Expert-led courses with real labs.">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6.6+ (Latest - All Icons Work Perfectly) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #0ea5e9;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --success: #10b981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: var(--gray-700);
+      background: var(--light);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 0;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .header-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .nav-link {
+      color: var(--gray-700);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--primary); }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .auth-buttons a {
+      padding: 0.7rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .login-btn {
+      color: var(--gray-700);
+      border: 2px solid var(--gray-200);
+    }
+    .login-btn:hover {
+      background: var(--gray-100);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .register-btn {
+      background: var(--primary);
+      color: white;
+      border: 2px solid var(--primary);
+    }
+    .register-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary-light);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.8rem; color: var(--gray-700); cursor: pointer; }
+    .mobile-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden;
+      transition: all 0.3s; z-index: 999;
+    }
+    .mobile-overlay.active { opacity: 1; visibility: visible; }
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%; width: 300px; height: 100vh;
+      background: var(--white); box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+      transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 1000;
+      padding: 6rem 2rem 2rem; display: flex; flex-direction: column; gap: 1rem;
+    }
+    .mobile-nav.active { right: 0; }
+    .mobile-nav-header {
+      position: absolute; top: 0; left: 0; right: 0;
+      padding: 1.5rem; background: var(--primary); color: white;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .mobile-nav-close { background: none; border: none; color: white; font-size: 1.9rem; cursor: pointer; }
+    .mobile-nav-link {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem;
+      background: var(--gray-100); border-radius: 12px; color: var(--gray-700);
+      text-decoration: none; font-weight: 500; transition: all 0.3s;
+    }
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: var(--primary); color: white; transform: translateX(8px);
+    }
+    .mobile-auth { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .mobile-auth a { text-align: center; padding: 1rem; border-radius: 12px; font-weight: 600; text-decoration: none; }
+    .mobile-login { background: var(--gray-100); color: var(--gray-700); }
+    .mobile-register { background: var(--primary); color: white; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 7rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,100 1000,0 1000,100"/></svg>');
+      background-size: cover;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 1rem 2.2rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: #f1f5f9;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(255,255,255,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    .btn-secondary:hover {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* Sections */
+    .section { padding: 6rem 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 3px;
+    }
+
+    .about-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1.2rem;
+      color: var(--gray-600);
+      line-height: 1.9;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.5rem;
+      padding: 0 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+      border: 1px solid var(--gray-100);
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.18);
+    }
+    .card-icon {
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.8rem;
+      color: white;
+      font-size: 2.6rem;
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--success), #34d399);
+      color: white;
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 1.2rem;
+    }
+
+    .instructor-section {
+      background: linear-gradient(135deg, white 0%, var(--gray-100) 100%);
+      text-align: center;
+      padding: 7rem 1.5rem;
+    }
+    .instructor-avatar {
+      width: 160px; height: 160px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 5rem;
+      box-shadow: 0 15px 40px rgba(30,58,138,0.3);
+    }
+    .skill-tag {
+      background: var(--primary);
+      color: white;
+      padding: 0.6rem 1.3rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      margin: 0.5rem;
+      display: inline-block;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      padding: 0 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .team-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+      transition: all 0.4s;
+    }
+    .team-card:hover { transform: translateY(-12px); }
+    .team-avatar {
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 5rem 0 2rem;
+    }
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-section h4 { margin-bottom: 1.5rem; color: white; }
+    .footer-section a { color: var(--gray-300); text-decoration: none; display: block; margin-bottom: 0.7rem; }
+    .footer-section a:hover { color: var(--primary-light); }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--gray-700);
+      color: var(--gray-400);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu, .auth-buttons { display: none; }
+      .mobile-menu-btn { display: block; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 320px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <div class="logo">TSHOOT</div>
+      <button class="mobile-nav-close" id="mobileClose">×</button>
+    </div>
+    <a href="index.html" class="mobile-nav-link active">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="courses.html" class="mobile-nav-link">Courses</a>
+    <a href="team.html" class="mobile-nav-link">Team</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+    <div class="mobile-auth">
+      <a href="login.html" class="mobile-login">Login</a>
+      <a href="register.html" class="mobile-register">Register Now</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">TSHOOT</a>
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="courses.html" class="nav-link">Courses</a></li>
+            <li><a href="team.html" class="nav-link">Team</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <a href="login.html" class="login-btn">Login</a>
+          <a href="register.html" class="register-btn">Register</a>
+        </div>
+       <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Master Networking & Cybersecurity</h1>
+      <p>Egypt's #1 Cisco, Microsoft, Fortinet & Linux Training Academy<br>Expert-led courses • Real labs • Official certifications</p>
+      <div class="cta-buttons">
+        <a href="courses.html" class="btn btn-primary"><i class="fas fa-graduation-cap"></i> Explore Courses</a>
+        <a href="contact.html" class="btn btn-secondary"><i class="fas fa-phone"></i> Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Welcome to TSHOOT Academy</h2>
+      <div class="about-content">
+        <p>Founded by <strong>Eng. Abeer Hosni</strong>, we are Egypt’s leading technical training center specializing in Cisco, Microsoft, Fortinet, Linux, and Cybersecurity. With over <strong>8,000+ trained students</strong> and a <strong>95% certification success rate</strong>, we turn beginners into certified IT professionals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Courses -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Professional Courses</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+          <h3>CCNA 200-301</h3>
+          <p>Complete Cisco networking fundamentals & certification</p>
+          <div class="badge">Most Popular</div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>CCNP Security</h3>
+          <p>Advanced firewall, VPN & security technologies</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fab fa-microsoft"></i></div>
+          <h3>MCSA / MCSE</h3>
+          <p>Windows Server, Active Directory & Cloud administration</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-fire-alt"></i></div>
+          <h3>Fortinet NSE 4-7</h3>
+          <p>Official FortiGate firewall training & certification</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Instructor -->
+  <section class="instructor-section">
+    <div class="container">
+      <h2 class="section-title">Meet Our Lead Instructor</h2>
+      <div class="instructor-avatar"><i class="fas fa-user-tie"></i></div>
+      <h3>Eng. Abeer Hosni</h3>
+      <p style="font-size:1.2rem; color:var(--gray-600); max-width:700px; margin:1.5rem auto;">
+        CCIE • Fortinet NSE 7 • Microsoft Certified Trainer • 15+ Years Experience
+      </p>
+      <div class="skills">
+        <span class="skill-tag">Cisco CCIE</span>
+        <span class="skill-tag">NSE 7 Certified</span>
+        <span class="skill-tag">Microsoft MCT</span>
+        <span class="skill-tag">Linux Expert</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online Offer -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Online Courses - 50% OFF (Limited Time)</h2>
+      <div class="cards-grid">
+        <div class="card"><div class="badge">50% OFF</div><h3>CCNA Online</h3></div>
+        <div class="card"><div class="badge">50% OFF</div><h3>CCNP Security Online</h3></div>
+        <div class="card"><div class="badge">50% OFF</div><h3>MCSA Online</h3></div>
+        <div class="card"><div class="badge">50% OFF</div><h3>Fortinet NSE Online</h3></div>
+        <div class="card"><div class="badge">50% OFF</div><h3>Linux Professional</h3></div>
+        <div class="card"><div class="badge">50% OFF</div><h3>Cybersecurity Diploma</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Leadership Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar"><i class="fas fa-crown"></i></div>
+          <h4>Eng. Abeer Hosni</h4>
+          <p>CEO & Lead Instructor</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><i class="fas fa-user-cog"></i></div>
+          <h4>Ahmed Adel</h4>
+          <p>Operations Manager</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><i class="fas fa-university"></i></div>
+          <h4>Eng. Ola Mahmoud</h4>
+          <p>Zagazig Branch Manager</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><i class="fas fa-building"></i></div>
+          <h4>Nermin Magdy</h4>
+          <p>Cairo Branch Manager</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>TSHOOT Academy</h4>
+          <p>Egypt's premier IT & Networking training center since 2015.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p>18A Salah Salem Street, Cairo</p>
+          <p><a href="tel:+201002317246">0100 231 7246</a></p>
+          <p>info@tshoot-solutions.com</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <p><a href="courses.html">All Courses</a></p>
+          <p><a href="about.html">About Us</a></p>
+          <p><a href="contact.html">Contact</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 TSHOOT Networking Academy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.add('active');
+      mobileOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    const closeMenu = () => {
+      mobileNav.classList.remove('active');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    };
+
+    mobileClose.addEventListener('click', closeMenu);
+    mobileOverlay.addEventListener('click', closeMenu);
+  </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team - TSHOOT Networking Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #0ea5e9;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --success: #10b981;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--light); color:var(--gray-700); line-height:1.7; }
+
+    /* Header & Navigation - Same as all pages */
+    header {
+      background:var(--white);
+      box-shadow:0 1px 3px rgba(0,0,0,0.1);
+      position:sticky;
+      top:0;
+      z-index:100;
+      padding:1rem 0;
+    }
+    .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+    .header-content { display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-size:1.75rem; font-weight:700; color:var(--primary); text-decoration:none; }
+
+    .nav-menu { display:flex; gap:2rem; list-style:none; align-items:center; }
+    .nav-link { color:var(--gray-700); text-decoration:none; font-weight:500; position:relative; padding:0.5rem 0; }
+    .nav-link:hover, .nav-link.active { color:var(--primary); }
+    .nav-link.active::after { content:''; position:absolute; bottom:-4px; left:0; width:100%; height:2px; background:var(--primary); }
+
+    .auth-buttons a {
+      padding:0.6rem 1.2rem; border-radius:12px; font-weight:600; text-decoration:none; font-size:0.95rem; transition:all 0.3s;
+    }
+    .login-btn { color:var(--gray-700); border:2px solid var(--gray-200); }
+    .login-btn:hover { background:var(--gray-100); border-color:var(--primary); color:var(--primary); }
+    .register-btn { background:var(--primary); color:white; border:2px solid var(--primary); }
+    .register-btn:hover { background:var(--primary-light); }
+
+    /* Mobile Menu */
+    .mobile-menu-btn { display:none; background:none; border:none; font-size:1.7rem; cursor:pointer; color:var(--gray-700); }
+    .mobile-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; }
+    .mobile-overlay.active { opacity:1; visibility:visible; }
+    .mobile-nav {
+      position:fixed; top:0; right:-100%; width:300px; height:100vh; background:var(--white);
+      box-shadow:-10px 0 30px rgba(0,0,0,0.15); transition:right 0.4s ease; z-index:1000;
+      padding:6rem 2rem 2rem; display:flex; flex-direction:column; gap:1rem;
+    }
+    .mobile-nav.active { right:0; }
+    .mobile-nav-header { position:absolute; top:0; left:0; right:0; padding:1.5rem; background:var(--primary); color:white; display:flex; justify-content:space-between; align-items:center; }
+    .mobile-nav-close { background:none; border:none; color:white; font-size:1.8rem; cursor:pointer; }
+    .mobile-nav-link { display:flex; align-items:center; gap:1rem; padding:1rem 1.5rem; background:var(--gray-100); border-radius:12px; color:var(--gray-700); text-decoration:none; font-weight:500; transition:all 0.3s; }
+    .mobile-nav-link:hover, .mobile-nav-link.active { background:var(--primary); color:white; transform:translateX(8px); }
+
+    /* Hero */
+    .page-hero {
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white; padding:6rem 0; text-align:center; position:relative; overflow:hidden;
+    }
+    .page-hero h1 { font-size:clamp(2.5rem,5vw,4rem); font-weight:700; }
+
+    /* Team Section */
+    .team-section { padding:5rem 0; background:var(--white); }
+    .section-title {
+      text-align:center; font-size:2.8rem; font-weight:700; color:var(--dark);
+      margin-bottom:3rem; position:relative;
+    }
+    .section-title::after {
+      content:''; position:absolute; bottom:-12px; left:50%; transform:translateX(-50%);
+      width:90px; height:5px; background:linear-gradient(90deg,var(--primary),var(--secondary)); border-radius:3px;
+    }
+
+    .team-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:2.5rem;
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 1.5rem;
+    }
+
+    .team-card {
+      background:white;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 15px 50px rgba(0,0,0,0.1);
+      transition:all 0.4s ease;
+      text-align:center;
+      border:1px solid var(--gray-100);
+    }
+    .team-card:hover {
+      transform:translateY(-15px);
+      box-shadow:0 25px 70px rgba(0,0,0,0.18);
+    }
+
+    .team-avatar {
+      width:100%;
+      height:280px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:6rem;
+      font-weight:bold;
+      position:relative;
+    }
+    .team-avatar::after {
+      content:'';
+      position:absolute;
+      bottom:0; left:0; right:0;
+      height:80px;
+      background:linear-gradient(transparent, rgba(0,0,0,0.2));
+    }
+
+    .team-body {
+      padding:2rem;
+    }
+    .team-name {
+      font-size:1.6rem;
+      font-weight:700;
+      color:var(--dark);
+      margin-bottom:0.5rem;
+    }
+    .team-role {
+      font-size:1.1rem;
+      color:var(--primary);
+      font-weight:600;
+      margin-bottom:1rem;
+    }
+    .team-bio {
+      color:var(--gray-600);
+      margin-bottom:1.5rem;
+      font-size:0.98rem;
+    }
+    .team-social {
+      display:flex;
+      justify-content:center;
+      gap:1rem;
+    }
+    .team-social a {
+      width:44px; height:44px;
+      background:var(--gray-100);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--gray-700);
+      font-size:1.2rem;
+      transition:all 0.3s;
+    }
+    .team-social a:hover {
+      background:var(--primary);
+      color:white;
+      transform:translateY(-4px);
+    }
+
+    /* CEO Highlight */
+    .team-card.ceo {
+      grid-column:1/-1;
+      max-width:600px;
+      margin:0 auto;
+      border:3px solid var(--primary);
+    }
+    .team-card.ceo .team-avatar {
+      height:320px;
+      font-size:7rem;
+    }
+
+    /* Footer */
+    footer {
+      background:var(--dark);
+      color:white;
+      padding:4rem 0 2rem;
+      margin-top:5rem;
+    }
+    .footer-content {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:2rem;
+      margin-bottom:2rem;
+    }
+    .footer-section a { color:var(--gray-200); text-decoration:none; }
+    .footer-section a:hover { color:var(--primary-light); }
+    .footer-bottom { text-align:center; padding-top:2rem; border-top:1px solid var(--gray-700); color:var(--gray-200); }
+
+    @media (max-width:768px) {
+      .nav-menu, .auth-buttons { display:none; }
+      .mobile-menu-btn { display:block; }
+      .team-avatar { height:220px; font-size:5rem; }
+      .team-card.ceo .team-avatar { height:260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Overlay & Sidebar -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <div class="logo">TSHOOT</div>
+      <button class="mobile-nav-close" id="mobileClose">×</button>
+    </div>
+    <a href="#" class="mobile-nav-link active">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="courses.html" class="mobile-nav-link">Courses</a>
+    <a href="team.html" class="mobile-nav-link">Team</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+    <div class="mobile-auth">
+      <a href="login.html" class="mobile-login">Login</a>
+      <a href="register.html" class="mobile-register">Register Now</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="logo">TSHOOT</a>
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="#" class="nav-link active">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="courses.html" class="nav-link">Courses</a></li>
+            <li><a href="team.html" class="nav-link">Team</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="auth-buttons">
+          <a href="login.html" class="login-btn">Login</a>
+          <a href="register.html" class="register-btn">Register</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Meet Our Expert Team</h1>
+      <p style="font-size:1.3rem;opacity:0.95;max-width:800px;margin:1rem auto 0;">
+        Certified professionals with decades of real-world experience in networking and cybersecurity
+      </p>
+    </div>
+  </section>
+
+  <!-- Team Grid -->
+  <section class="team-section">
+    <div class="container">
+      <h2 class="section-title">Leadership & Instructors</h2>
+
+      <div class="team-grid">
+
+        <!-- CEO & Lead Instructor -->
+        <div class="team-card ceo">
+          <div class="team-avatar">AH</div>
+          <div class="team-body">
+            <h3 class="team-name">Eng. Abeer Hosni</h3>
+            <p class="team-role">CEO & Lead Instructor</p>
+            <p class="team-bio">
+              CCNP, CCIE (R&S), Fortinet NSE 7, Microsoft Certified Trainer with over 15 years of experience in enterprise networking and security.
+            </p>
+            <div class="team-social">
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operations Manager -->
+        <div class="team-card">
+          <div class="team-avatar">AA</div>
+          <div class="team-body">
+            <h3 class="team-name">Ahmed Adel</h3>
+            <p class="team-role">Operations Manager</p>
+            <p class="team-bio">
+              Manages daily operations and ensures the highest quality training experience for all students across branches.
+            </p>
+          </div>
+        </div>
+
+        <!-- Branch Manager - Zagazig -->
+        <div class="team-card">
+          <div class="team-avatar">OL</div>
+          <div class="team-body">
+            <h3 class="team-name">Eng. Ola Mahmoud</h3>
+            <p class="team-role">Zagazig Branch Manager</p>
+            <p class="team-bio">
+              Oversees training programs and student support at our Zagazig campus.
+            </p>
+          </div>
+        </div>
+
+        <!-- Branch Manager - Cairo -->
+        <div class="team-card">
+          <div class="team-avatar">NM</div>
+          <div class="team-body">
+            <h3 class="team-name">Nermin Magdy</h3>
+            <p class="team-role">Cairo Branch Manager</p>
+            <p class="team-bio">
+              Leads the main Cairo branch with focus on student success and certification results.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>TSHOOT Academy</h4>
+          <p>Professional IT & Networking Training Center</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <p><a href="index.html">Home</a> • <a href="courses.html">Courses</a> • <a href="contact.html">Contact</a></p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>0100 231 7246</p>
+          <p>info@tshoot-solutions.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 TSHOOT Networking Academy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.add('active');
+      mobileOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    const closeMenu = () => {
+      mobileNav.classList.remove('active');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    };
+
+    mobileClose.addEventListener('click', closeMenu);
+    mobileOverlay.addEventListener('click', closeMenu);
+  </script>
+</body>
+</html>

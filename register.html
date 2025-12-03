@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - TSHOOT Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root { --primary: #1e3a8a; --primary-light: #3b82f6; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-700: #334155; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif; background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem;
+    }
+    .register-container {
+      background: white; width: 100%; max-width: 500px; border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden;
+    }
+    .register-header {
+      background: var(--primary); color: white; padding: 2rem; text-align: center;
+    }
+    .register-header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .register-body { padding: 2.5rem; }
+    .form-row {
+      display: flex; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .form-row .form-group { flex: 1; }
+    .form-group { margin-bottom: 1.5rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--gray-700); }
+    input, select {
+      width: 100%; padding: 0.9rem 1rem; border: 2px solid var(--gray-200); border-radius: 12px;
+      font-size: 1rem; transition: border 0.3s;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .btn-register {
+      width: 100%; padding: 1rem; background: var(--primary); color: white; border: none;
+      border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .btn-register:hover { background: var(--primary-light); }
+    .register-footer {
+      text-align: center; padding: 1.5rem; background: var(--gray-100); color: var(--gray-700);
+    }
+    .register-footer a { color: var(--primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-header">
+      <h1><i class="fas fa-user-plus"></i> Join TSHOOT Academy</h1>
+      <p>Create your account and start learning today</p>
+    </div>
+    <div class="register-body">
+      <form>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="First Name" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Last Name" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Interested Track</label>
+          <select required>
+            <option value="">Choose your track</option>
+            <option value="ccna">CCNA</option>
+            <option value="ccnp-scor">CCNP SCOR</option>
+            <option value="mcsa">MCSA</option>
+            <option value="fortinet">Fortinet NSE</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Phone</label>
+          <input type="text" placeholder="01xxxxxxxxx" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a strong password" required>
+        </div>
+
+        <button type="submit" class="btn-register">Create Account</button>
+      </form>
+    </div>
+    <div class="register-footer">
+      Already have an account? <a href="login.html">Login here</a>
+    </div>
+  </div>
+</body>
+</html>
